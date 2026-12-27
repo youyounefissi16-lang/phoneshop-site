@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# Replace with your real domain once deployed
+Sitemap: https://your-domain.dz/sitemap.xml

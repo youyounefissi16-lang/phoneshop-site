@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140a1f">
+<title>زيان فون Zayen Phone — متجر الإكسسوارات الأصلية في الجزائر</title>
+<meta name="description" content="متجر جزائري متخصص في إكسسوارات الهواتف الأصلية: شواحن، بنوك طاقة، سماعات، أغلفة وكابلات، مع تشكيلة هواتف ذكية. توصيل سريع إلى 58 ولاية.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zayen Phone">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:title" content="زيان فون Zayen Phone — متجر الإكسسوارات الأصلية في الجزائر">
+<meta property="og:description" content="شواحن، بنوك طاقة، سماعات، أغلفة وكابلات أصلية مع تشكيلة هواتف ذكية، توصيل إلى 58 ولاية.">
+<!-- TODO: make og:image / twitter:image absolute once the production domain is known (e.g. https://your-domain.dz/img/og-image.jpg) -->
+<meta property="og:image" content="/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شعار المتجر">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="زيان فون Zayen Phone — متجر الإكسسوارات الأصلية">
+<meta name="twitter:description" content="شواحن، بنوك طاقة، سماعات، أغلفة وكابلات أصلية مع تشكيلة هواتف ذكية، توصيل إلى 58 ولاية.">
+<meta name="twitter:image" content="/img/og-image.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"Zayen Phone","description":"متجر جزائري متخصص في إكسسوارات الهواتف الأصلية مع تشكيلة هواتف ذكية","image":"/img/og-image.jpg","logo":"/img/logo-sm.png","address":{"@type":"PostalAddress","addressLocality":"Alger","addressCountry":"DZ"},"currenciesAccepted":"DZD","areaServed":"DZ"}
+</script>
+</head>
+<body class="bg-sand text-ink antialiased selection:bg-brand-100 selection:text-brand-900">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-ink focus:text-white">تخطَّ إلى المحتوى</a>
+
+
+
+<!-- HEADER -->
+<header id="siteHeader" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/5">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6">
+    <div class="h-14 sm:h-16 flex items-center gap-2 sm:gap-3">
+      <a href="#home" data-act="nav" data-view="home" class="flex items-center shrink-0" aria-label="زيان فون — الصفحة الرئيسية">
+        <img src="/img/logo-sm.png" alt="شعار المتجر" width="250" height="144" class="h-10 sm:h-12 w-auto object-contain rounded-lg">
+      </a>
+      <nav class="hidden lg:flex items-center gap-1 ms-4 text-sm font-semibold text-ink-700" aria-label="التنقل الرئيسي">
+        <button data-act="nav" data-view="home" class="px-3 h-9 rounded-lg hover:bg-sand transition" data-i18n="navHome"></button>
+        <button data-act="nav" data-view="catalog" class="px-3 h-9 rounded-lg hover:bg-sand transition" data-i18n="navCatalog"></button>
+        <button data-act="nav" data-view="catalog" data-deals="1" class="px-3 h-9 rounded-lg hover:bg-sand transition" data-i18n="navOffers"></button>
+      </nav>
+      <div class="flex-1"></div>
+      <button data-act="openSearch" class="hidden md:flex items-center gap-2 w-52 xl:w-72 h-10 px-3 rounded-xl bg-sand hover:bg-[#efeaf6] text-ink-500 text-sm transition" aria-label="البحث في المنتجات">
+        <i data-ico="search" class="w-4 h-4 shrink-0"></i><span data-i18n="searchPh" class="truncate"></span>
+      </button>
+      <button data-act="openWilaya" class="hidden md:flex items-center gap-1.5 h-10 px-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-bold max-w-[168px] shrink-0 transition" aria-label="ولاية التوصيل">
+        <i data-ico="pin" class="w-3.5 h-3.5 shrink-0"></i><span class="hdr-wilaya truncate"></span><i data-ico="chevD" class="w-3.5 h-3.5 shrink-0"></i>
+      </button>
+      <button data-act="openSearch" id="hdrSearchIcon" class="md:hidden w-10 h-10 rounded-xl hover:bg-sand place-items-center" aria-label="البحث"><i data-ico="search" class="w-5 h-5"></i></button>
+      <button data-act="nav" data-view="wishlist" class="hidden sm:grid relative w-10 h-10 rounded-xl hover:bg-sand place-items-center" aria-label="المفضلة">
+        <i data-ico="heart" class="w-5 h-5"></i>
+        <span class="wish-badge hidden absolute -top-0.5 -end-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-700 text-white text-[10px] font-bold grid place-items-center"></span>
+      </button>
+      <button data-act="openCart" class="relative h-10 px-3 rounded-xl bg-ink hover:bg-ink-700 text-white flex items-center gap-2 transition" aria-label="سلة التسوق">
+        <i data-ico="bag" class="w-5 h-5"></i>
+        <span id="hdrTotal" class="hidden sm:inline text-xs font-bold"></span>
+        <span class="cart-badge hidden absolute -top-1 -end-1 min-w-[18px] h-[18px] px-1 rounded-full bg-sale text-white text-[10px] font-bold grid place-items-center"></span>
+      </button>
+    </div>
+    <div id="hdrRow2"><div class="pb-2.5 flex items-center gap-2">
+      <button data-act="openSearch" class="flex-1 h-10 px-3 rounded-xl bg-sand flex items-center gap-2 text-ink-500 text-xs sm:text-sm text-start" aria-label="البحث في المنتجات">
+        <i data-ico="search" class="w-4 h-4 shrink-0"></i><span data-i18n="searchPh" class="truncate"></span>
+      </button>
+      <button data-act="openWilaya" class="h-10 px-2.5 rounded-xl bg-brand-50 text-brand-800 flex items-center gap-1.5 text-xs font-bold max-w-[44%] shrink-0" aria-label="ولاية التوصيل">
+        <i data-ico="pin" class="w-3.5 h-3.5 shrink-0"></i><span id="hdrWilaya" class="hdr-wilaya truncate"></span><i data-ico="chevD" class="w-3.5 h-3.5 shrink-0"></i>
+      </button>
+    </div></div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main id="main" class="max-w-7xl mx-auto sm:px-6 pb-6 md:pb-14">
+  <section id="view-home" class="view space-y-6 sm:space-y-9 sm:pt-4"></section>
+
+  <section id="view-catalog" class="view hidden">
+    <div class="px-3 sm:px-0 pt-3 sm:pt-0">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0"><h1 id="catTitle" class="text-xl sm:text-2xl font-bold truncate"></h1><p id="catCount" class="text-xs text-ink-500 mt-0.5"></p></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button data-act="openFilter" class="relative h-10 px-3 rounded-xl bg-white border border-black/10 text-xs font-bold inline-flex items-center gap-1.5">
+            <i data-ico="sliders" class="w-4 h-4"></i><span data-i18n="filter"></span>
+            <span id="fBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-brand-700 text-white text-[10px] grid place-items-center"></span>
+          </button>
+          <select id="sortSel" class="h-10 px-2.5 rounded-xl bg-white border border-black/10 text-xs font-semibold outline-none" aria-label="ترتيب المنتجات">
+            <option value="pop" data-i18n="sortPopular"></option>
+            <option value="asc" data-i18n="sortPriceAsc"></option>
+            <option value="desc" data-i18n="sortPriceDesc"></option>
+            <option value="rate" data-i18n="sortRating"></option>
+            <option value="new" data-i18n="sortNewest"></option>
+          </select>
+        </div>
+      </div>
+      <div id="catChips" class="mt-3 flex gap-2 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 py-0.5"></div>
+      <div id="activeFilters" class="mt-2 flex flex-wrap gap-1.5 empty:hidden"></div>
+      <div id="catGrid" class="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"></div>
+    </div>
+  </section>
+
+  <section id="view-wishlist" class="view hidden"></section>
+
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-ink text-white mt-8 pb-24 md:pb-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid gap-8 md:grid-cols-12">
+    <div class="md:col-span-6 lg:col-span-5">
+      <a href="#home" data-act="nav" data-view="home" class="inline-flex items-center" aria-label="زيان فون — الصفحة الرئيسية">
+        <img src="/img/logo-sm.png" alt="شعار المتجر" width="250" height="144" class="h-12 w-auto object-contain logo-footer">
+      </a>
+      <p class="mt-3 text-xs sm:text-sm text-white/65 leading-relaxed" data-i18n="fAbout"></p>
+      <div class="mt-4 flex items-center gap-2">
+        <a href="https://wa.me/213550001234" data-wa target="_blank" rel="noopener" aria-label="واتساب" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 grid place-items-center transition"><i data-ico="wa" class="w-4 h-4"></i></a>
+        <!-- TODO: replace href with the shop's real Instagram profile URL once provided -->
+        <a href="#" aria-label="إنستغرام" title="إنستغرام — الرابط قريبًا" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 grid place-items-center transition"><i data-ico="ig" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+    <div class="md:col-span-3 md:col-start-8 lg:col-span-2 lg:col-start-9">
+      <h3 class="font-bold text-sm mb-3" data-i18n="fLinks"></h3>
+      <ul class="space-y-2 text-xs sm:text-sm text-white/70">
+        <li><button data-act="nav" data-view="home" class="hover:text-white transition" data-i18n="navHome"></button></li>
+        <li><button data-act="nav" data-view="catalog" class="hover:text-white transition" data-i18n="navCatalog"></button></li>
+        <li><button data-act="nav" data-view="catalog" data-deals="1" class="hover:text-white transition" data-i18n="navOffers"></button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/55 text-center sm:text-start">
+      <span>© 2026 Zayen Phone. <span data-i18n="fRights"></span></span>
+      <span class="inline-flex items-center gap-1.5"><span id="footFlag"></span><span data-i18n="fMade"></span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-black/5 pb-[env(safe-area-inset-bottom)]" aria-label="التنقل الرئيسي">
+  <div class="grid grid-cols-4 h-16">
+    <button data-act="nav" data-view="home" data-nav="home" class="bnav active flex flex-col items-center justify-center gap-1 text-[10px] font-semibold"><span class="bnav-ico w-10 h-7 rounded-full grid place-items-center"><i data-ico="home" class="w-5 h-5"></i></span><span data-i18n="navHome"></span></button>
+    <button data-act="nav" data-view="catalog" data-nav="catalog" class="bnav flex flex-col items-center justify-center gap-1 text-[10px] font-semibold"><span class="bnav-ico w-10 h-7 rounded-full grid place-items-center"><i data-ico="grid" class="w-5 h-5"></i></span><span data-i18n="navCatalog"></span></button>
+    <button data-act="openCart" data-nav="cart" class="bnav relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold"><span class="bnav-ico relative w-10 h-7 rounded-full grid place-items-center"><i data-ico="bag" class="w-5 h-5"></i><span class="cart-badge hidden absolute -top-1 start-1/2 ms-2 min-w-[18px] h-[18px] px-1 rounded-full bg-sale text-white text-[10px] font-bold grid place-items-center"></span></span><span data-i18n="navCart"></span></button>
+    <button data-act="nav" data-view="wishlist" data-nav="wishlist" class="bnav flex flex-col items-center justify-center gap-1 text-[10px] font-semibold"><span class="bnav-ico relative w-10 h-7 rounded-full grid place-items-center"><i data-ico="heart" class="w-5 h-5"></i><span class="wish-badge hidden absolute -top-1 start-1/2 ms-2 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-700 text-white text-[10px] font-bold grid place-items-center"></span></span><span data-i18n="navWish"></span></button>
+  </div>
+</nav>
+
+<!-- FLOATING -->
+<div id="cmpBar" class="hidden"></div>
+<a id="waBtn" href="https://wa.me/213550001234" data-wa target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب" class="w-12 h-12 rounded-full bg-[#25D366] text-white shadow-float grid place-items-center hover:scale-105 transition"><i data-ico="wa" class="w-6 h-6"></i></a>
+<div id="toast" role="status" class="bg-ink text-white text-xs font-semibold px-4 h-11 rounded-full shadow-float flex items-center gap-2 whitespace-nowrap"></div>
+
+<!-- SEARCH -->
+<div class="ov ov-cover z-50" id="searchOv" role="dialog" aria-modal="true" aria-label="البحث">
+  <div class="ov-panel bg-white flex flex-col !overflow-hidden">
+    <div class="max-w-3xl w-full mx-auto px-3 sm:px-6 pt-3 pb-2.5 flex items-center gap-2 border-b border-black/5 shrink-0">
+      <button data-act="closeSearch" class="w-10 h-10 rounded-xl hover:bg-sand grid place-items-center shrink-0" aria-label="رجوع"><i data-ico="arrowR" class="w-5 h-5 dirback"></i></button>
+      <div class="relative flex-1">
+        <input id="searchInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full h-11 ps-10 pe-9 rounded-xl bg-sand text-sm outline-none focus:ring-2 focus:ring-brand-500" data-i18n-ph="searchPh">
+        <span class="absolute start-3 top-1/2 -translate-y-1/2 text-ink-500 pointer-events-none"><i data-ico="search" class="w-4 h-4"></i></span>
+        <button id="searchClear" data-act="searchClear" class="hidden absolute end-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full hover:bg-black/5 grid place-items-center text-ink-500" aria-label="مسح البحث"><i data-ico="x" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+    <div id="searchBody" class="flex-1 min-h-0 overflow-y-auto"></div>
+  </div>
+</div>
+
+<!-- PRODUCT -->
+<div class="ov ov-full z-[60]" id="productSheet" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج">
+  <div class="ov-bg" data-act="closeOv"></div>
+  <div class="ov-panel bg-white" id="pdPanel"></div>
+</div>
+
+<!-- CART -->
+<div class="ov ov-drawer z-[60]" id="cartDrawer" role="dialog" aria-modal="true" aria-label="سلة التسوق">
+  <div class="ov-bg" data-act="closeCart"></div>
+  <div class="ov-panel bg-white">
+    <div class="flex items-center justify-between px-4 h-14 border-b border-black/5 shrink-0">
+      <h2 class="font-bold text-base flex items-center gap-2"><i data-ico="bag" class="w-5 h-5 text-brand-700"></i><span data-i18n="cartTitle"></span><span id="cartCount" class="text-xs font-semibold text-ink-500"></span></h2>
+      <button data-act="closeCart" class="w-9 h-9 rounded-xl hover:bg-sand grid place-items-center" aria-label="إغلاق"><i data-ico="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="cartBody" class="flex-1 flex flex-col min-h-0"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="ov ov-cover z-[70]" id="checkoutOv" role="dialog" aria-modal="true" aria-label="إتمام الطلب">
+  <div class="ov-panel bg-sand" id="checkoutBody"></div>
+</div>
+
+<!-- WILAYA -->
+<div class="ov ov-sheet z-[65]" id="wilayaOv" role="dialog" aria-modal="true" aria-label="اختيار ولاية التوصيل">
+  <div class="ov-bg" data-act="closeWilaya"></div>
+  <div class="ov-panel bg-white">
+    <div class="flex items-center justify-between px-4 h-14 border-b border-black/5 shrink-0">
+      <h2 class="font-bold text-base flex items-center gap-2"><i data-ico="pin" class="w-5 h-5 text-brand-700"></i><span data-i18n="wilayaTitle"></span></h2>
+      <button data-act="closeWilaya" class="w-9 h-9 rounded-xl hover:bg-sand grid place-items-center" aria-label="إغلاق"><i data-ico="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="p-3 border-b border-black/5 shrink-0">
+      <div class="relative">
+        <input id="wilayaSearch" type="text" autocomplete="off" class="inp ps-10" data-i18n-ph="wilayaSearch">
+        <span class="absolute start-3 top-1/2 -translate-y-1/2 text-ink-500 pointer-events-none"><i data-ico="search" class="w-4 h-4"></i></span>
+      </div>
+    </div>
+    <div id="wilayaList" class="flex-1 min-h-0 overflow-y-auto p-2"></div>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="ov ov-sheet z-[65]" id="filterOv" role="dialog" aria-modal="true" aria-label="تصفية المنتجات">
+  <div class="ov-bg" data-act="closeFilter"></div>
+  <div class="ov-panel bg-white">
+    <div class="flex items-center justify-between px-4 h-14 border-b border-black/5 shrink-0">
+      <h2 class="font-bold text-base flex items-center gap-2"><i data-ico="sliders" class="w-5 h-5 text-brand-700"></i><span data-i18n="filter"></span></h2>
+      <button data-act="closeFilter" class="w-9 h-9 rounded-xl hover:bg-sand grid place-items-center" aria-label="إغلاق"><i data-ico="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="filterBody" class="flex-1 min-h-0 overflow-y-auto"></div>
+  </div>
+</div>
+
+<!-- COMPARE -->
+<div class="ov ov-sheet z-[62]" id="compareOv" role="dialog" aria-modal="true" aria-label="مقارنة المنتجات">
+  <div class="ov-bg" data-act="closeCompare"></div>
+  <div class="ov-panel bg-white">
+    <div class="flex items-center justify-between px-4 h-14 border-b border-black/5 shrink-0">
+      <h2 class="font-bold text-base flex items-center gap-2"><i data-ico="layers" class="w-5 h-5 text-brand-700"></i><span data-i18n="cmpTitle"></span></h2>
+      <div class="flex items-center gap-1">
+        <button data-act="cmpClear" class="h-9 px-3 rounded-xl hover:bg-sand text-xs font-bold text-sale" data-i18n="cmpClear"></button>
+        <button data-act="closeCompare" class="w-9 h-9 rounded-xl hover:bg-sand grid place-items-center" aria-label="إغلاق"><i data-ico="x" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <div id="compareBody" class="flex-1 min-h-0 overflow-auto"></div>
+  </div>
+</div>
+
+<script src="js/catalog.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+shop.db
+shop.db-shm
+shop.db-wal
+.env
+*.log
+public/uploads/
+zayen-data/
