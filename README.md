@@ -21,7 +21,7 @@ secondary section) with an Express + SQLite backend and an Arabic RTL admin pane
 
 ## Tech stack
 
-- Node.js 24+ (uses the built-in `node:sqlite`), Express 4
+- Node.js 22.9+ (24 recommended; uses the built-in `node:sqlite`), Express 4
 - Vanilla JS frontend, Tailwind CSS (compiled, not the CDN)
 - SQLite database (`shop.db`, created and seeded automatically on first run) + uploaded images on disk
 
@@ -72,9 +72,9 @@ cp .env.example .env
 | `ADMIN_PASSWORD` | `zayen2025` | Admin login password — read only when the database is first created (hashed with scrypt) |
 | `PORT` | `3000` | HTTP port |
 | `DB_PATH` | `./shop.db` (or `DATA_DIR/shop.db`) | SQLite database file |
-| `DATA_DIR` | unset | Folder for runtime data (DB + uploads); `~/` expands to the user's home directory. When set, defaults become `DATA_DIR/shop.db` and `DATA_DIR/uploads` |
-| `UPLOADS_DIR` | `public/uploads` (or `DATA_DIR/uploads`) | Folder for uploaded product images |
-| `TRUST_PROXY` | unset | Set to `1` behind a reverse proxy (Hostinger, Caddy, Nginx) so client IPs and HTTPS are detected |
+| `DATA_DIR` | `./.data` in production, unset locally | Folder for runtime data (DB + uploads); `~/` expands to the user's home directory. Defaults become `DATA_DIR/shop.db` and `DATA_DIR/uploads` |
+| `UPLOADS_DIR` | `<DATA_DIR>/uploads` or `public/uploads` | Folder for uploaded product images |
+| `TRUST_PROXY` | unset | Set to `1` behind the host's HTTPS proxy (noconfig, Caddy, Nginx) so client IPs and HTTPS are detected |
 | `COOKIE_SECURE` | unset | Set to `1` to force the `Secure` flag on the admin session cookie (automatic when HTTPS is detected) |
 
 Notes:
@@ -104,60 +104,59 @@ hash, sessions) plus the `uploads/` folder for product photos (default `public/u
 Delete `shop.db` (and `shop.db-shm` / `shop.db-wal`) to reset products, settings, orders, stock and the
 admin password back to defaults; the catalog is re-seeded from `public/js/catalog.js` with stock 10 per
 product. On a host with shell access, reset only the admin password with
-`node scripts/reset-admin-password.js <new-password>` (on Hostinger Free there is no SSH — reset by
-deleting the DB via File Manager and redeploying with a new `ADMIN_PASSWORD`).
+`node scripts/reset-admin-password.js <new-password>`. On noconfig there is no shell — reset by deleting
+the DB (Project → `.data` via the Terminal tab, or start a fresh project) and redeploying with a new
+`ADMIN_PASSWORD`.
 
 ## Deployment
 
-The app is one Node process serving both the site and the API, so it runs anywhere Node 24 runs. It needs
-a **persistent filesystem** for the SQLite DB and uploads.
+The app is one Node process serving both the site and the API, so it runs anywhere Node 22.9+ runs. It
+needs a **persistent filesystem** for the SQLite DB and uploads.
 
-### Hostinger — Free plan (current deployment)
+### noconfig — Free plan (current deployment)
 
-Free plan: 1 Node.js website, Node 24, 512 MB RAM, 1 GB storage, GitHub deploy, a free temporary HTTPS
-subdomain, no credit card. Websites sleep after 7 days without visitors and wake on the next request.
-No SSH/cron on free.
+Free plan: £0, no card, Node.js 22, 256 MB RAM, 1 GB storage, GitHub import, a free
+`your-app.noconfig.online` HTTPS address, 1 free custom domain. Apps sleep after 5 minutes without
+visitors and wake on the next request (1–2 s for a small Node app). On Free the **code is public**;
+`.env` values and `.data/` stay private. A small noconfig badge appears on the free address.
 
-**Important:** Hostinger rebuilds the app folder on every deploy (`~/domains/{domain}/hbuilds/current/...`
-is replaced), so the database and uploads MUST live outside it — use `DATA_DIR`.
+1. Sign up at <https://noconfig.app/signup> (GitHub login works) and choose **New project → Import from
+   GitHub** → authorize the `phoneshop-site` repo.
+2. noconfig reads `package.json`: it installs dependencies and runs `npm start` (which is
+   `node --env-file-if-exists=.env server.js`). No start command needs to be typed; if the Runtime tab
+   shows something else, set the start command to `npm start`.
+3. Open `.env` in the project editor and paste (replace the password with a strong one — it is only used
+   when the fresh DB is first created):
 
-1. Create the site in hPanel: **Websites → Add website → Node.js Apps → Import Git repository** and pick
-   this repo.
-2. Deployment settings:
-   - **Node.js version:** 24
-   - **Framework preset:** Express / Other
-   - **Build command:** `npm run build:css` (or leave empty — the compiled CSS is committed)
-   - **Entry file:** `server.js`
-   - **Start command:** `npm start`
-3. Environment variables (hPanel → Deployments → Environment variables):
+   ```dotenv
+   NODE_ENV=production
+   TRUST_PROXY=1
+   COOKIE_SECURE=1
+   ADMIN_PASSWORD=<your strong password>
+   ```
 
-   | Name | Value |
-   |---|---|
-   | `NODE_ENV` | `production` |
-   | `DATA_DIR` | `~/zayen-data` |
-   | `ADMIN_PASSWORD` | a strong password (used when the fresh DB is first created) |
-   | `TRUST_PROXY` | `1` |
-   | `COOKIE_SECURE` | `1` (optional — forces `Secure` on the admin cookie if HTTPS isn't auto-detected) |
-
-   The app creates `~/zayen-data/` (and `uploads/` inside it) automatically on first boot.
-4. Deploy, open the assigned URL, log in at `/admin` with `ADMIN_PASSWORD`.
-5. **Persistence check after the first deploy:** add a product or place a test order, then push any commit
-   (or press Redeploy) and confirm the order/product/stock is still there. If not, `DATA_DIR` is not
-   writable and needs adjusting (it must be an absolute path or `~/...` in the account home).
-6. **Backups:** Admin → Settings → download DB backup after changes; save product photos from
-   hPanel → File Manager (`zayen-data/uploads`) occasionally. There is no cron on the free plan, so
-   backups are manual.
+   In production the app stores everything in `./.data/` automatically: `.data/shop.db` (SQLite) and
+   `.data/uploads/` (product photos). Both survive restarts, sleep and redeploys. Leave `PORT` unset —
+   noconfig injects it.
+4. Save. Open the assigned `https://<name>.noconfig.online` address: the storefront loads and the DB is
+   seeded with 32 visible products (stock 10 each). Log in at `/admin` with `ADMIN_PASSWORD`.
+5. **Persistence check:** place a test order or change a setting, then push any commit to GitHub (or
+   restart the app from the project) and confirm the order/setting/stock is still there. If `DATA_DIR`
+   was overridden in `.env`, remove it so the default `.data/` is used.
+6. **Backups:** Admin → Settings → download DB backup after changes. Product photos are in `.data/uploads`
+   inside the project container; the admin backup does not include images.
 
 Notes:
-- Free plan term is 12 months and the free domain is temporary (custom domains require a paid plan);
-  data in `~/zayen-data` is portable to another host at any time.
-- Free plan has no SSH; hPanel's File Manager can browse/download `zayen-data` and view logs.
+- Free projects are public: anyone can read the code. Secrets live only in `.env` (private), data in
+  `.data/` (private). If the GitHub repo is private and the import needs access, either grant the noconfig
+  GitHub app access or make the repo public (there are no secrets in it).
+- The free custom domain can be connected later (Project → Domains) with automatic HTTPS.
 
 ### Other hosts
 
 - **Fly.io / VPS / Railway / any Docker or Node host:** mount a persistent volume at `/data`, set
-  `DB_PATH=/data/shop.db`, `UPLOADS_DIR=/data/uploads` (or `DATA_DIR=/data`), `TRUST_PROXY=1` (behind a
-  proxy), `NODE_ENV=production` and `ADMIN_PASSWORD`, then run `npm start`. Node 24 is required.
+  `DATA_DIR=/data` (or `DB_PATH=/data/shop.db` + `UPLOADS_DIR=/data/uploads`), `TRUST_PROXY=1` (behind a
+  proxy), `NODE_ENV=production` and `ADMIN_PASSWORD`, then run `npm start`. Node 22.9+ is required.
 - Render's free web service has an ephemeral filesystem (no persistent disks on free) — not suitable
   without external storage.
 
@@ -166,7 +165,7 @@ Notes:
 - **Instagram link**: the footer Instagram button in `public/index.html` is a placeholder (`href="#"` with a
   `TODO` comment). Replace it with the shop's real profile URL.
 - **Domain**: `public/robots.txt`, `public/sitemap.xml` and the `og:image` / `twitter:image` / JSON-LD URLs
-  use relative paths or `https://your-domain.dz`. Replace them with the live URL (currently the Hostinger
+  use relative paths or `https://your-domain.dz`. Replace them with the live URL (currently the noconfig
   subdomain) once known.
 - **Admin password**: set a strong `ADMIN_PASSWORD` in the host's environment before the first boot.
 - **WhatsApp number**: change it from the admin settings page (it updates the footer and floating button).

@@ -6,3 +6,4 @@ shop.db-wal
 *.log
 public/uploads/
 zayen-data/
+.data/

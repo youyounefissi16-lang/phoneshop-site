@@ -11,7 +11,7 @@
     "watch:css": "tailwindcss -i src/input.css -o public/css/site.css --watch"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=22.9"
   },
   "dependencies": {
     "express": "^4.22.3",

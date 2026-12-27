@@ -14,7 +14,10 @@ function resolvePath(p) {
   if (p.startsWith('~/') || p.startsWith('~\\')) return path.join(os.homedir(), p.slice(2));
   return path.resolve(p);
 }
-const DATA_DIR = resolvePath(process.env.DATA_DIR);
+/* Data folder: DATA_DIR (supports "~/") or, in production, the app's .data/ folder
+   (persistent on hosts like noconfig; ignored by git). Local dev keeps ./shop.db. */
+const DATA_DIR = resolvePath(process.env.DATA_DIR) ||
+  (process.env.NODE_ENV === 'production' ? path.join(__dirname, '.data') : null);
 const DB_PATH = resolvePath(process.env.DB_PATH) || path.join(DATA_DIR || __dirname, 'shop.db');
 fs.mkdirSync(path.dirname(DB_PATH), {recursive: true});
 const db = new DatabaseSync(DB_PATH);
