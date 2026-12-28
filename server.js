@@ -26,6 +26,8 @@ function unlinkUpload(url) {
 
 app.disable('x-powered-by');
 app.use(express.json({limit: '3mb'}));
+/* Product photos live in UPLOADS (public/uploads locally, .data/uploads in production). */
+app.use('/uploads', express.static(UPLOADS, {maxAge: '7d'}));
 app.use(express.static(path.join(__dirname, 'public'), {extensions: ['html']}));
 
 /* ------------------------------ helpers ------------------------------ */

@@ -160,12 +160,19 @@ Notes:
 - Render's free web service has an ephemeral filesystem (no persistent disks on free) — not suitable
   without external storage.
 
-## Before going live (placeholders)
+## Live site
 
-- **Instagram link**: the footer Instagram button in `public/index.html` is a placeholder (`href="#"` with a
-  `TODO` comment). Replace it with the shop's real profile URL.
-- **Domain**: `public/robots.txt`, `public/sitemap.xml` and the `og:image` / `twitter:image` / JSON-LD URLs
-  use relative paths or `https://your-domain.dz`. Replace them with the live URL (currently the noconfig
-  subdomain) once known.
-- **Admin password**: set a strong `ADMIN_PASSWORD` in the host's environment before the first boot.
-- **WhatsApp number**: change it from the admin settings page (it updates the footer and floating button).
+- URLs: **<https://phoneshop-site.noconfig.online>** · admin at **`/admin`**
+- `public/robots.txt`, `public/sitemap.xml`, `public/index.html` (canonical, OG/Twitter, JSON-LD) already use
+  this address. If the project is renamed or a custom domain is connected, update those files with the new
+  origin (search for `phoneshop-site.noconfig.online`).
+- The noconfig project keeps its own copy of the code (it does not auto-pull from GitHub after the initial
+  import). Apply changes in the noconfig editor/API (or via its git remote) as well as here.
+- Production `.env` on noconfig: `ADMIN_PASSWORD`, `NODE_ENV=production`, `TRUST_PROXY=1`,
+  `COOKIE_SECURE=1`. The live database and uploaded photos are in the private `/app/.data/` folder
+  (`shop.db`, `uploads/`).
+- **Backups:** Admin → Settings → download DB backup after changes (photos not included).
+- **Instagram link**: the footer Instagram button in `public/index.html` is a placeholder (`href="#"`).
+  Replace it with the shop's real profile URL when available.
+- **Shop settings**: change the WhatsApp number, delivery fees, promo code and stock counts from the admin
+  settings/products pages (the seed values are placeholders).
